@@ -2,7 +2,7 @@ name: Update combined contributions
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 2 * * *'
+    - cron: '*/30 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -30,12 +30,14 @@ jobs:
       - name: Refresh and render
         env:
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
-        run: python scripts/generate_graph.py --refresh --renderer "$RUNNER_TEMP/renderer/combined-dist/index.js"
+        run: |
+          python scripts/sync_contributions.py
+          python scripts/generate_graph.py --renderer "$RUNNER_TEMP/renderer/combined-dist/index.js"
       - name: Publish changed graph
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/personal.json assets/contributions-dark.svg assets/contributions-light.svg
+          git add data/company.json data/personal.json assets/contributions-dark.svg assets/contributions-light.svg
           if ! git diff --cached --quiet; then
             git commit -m 'Update combined contribution graph'
             git push
