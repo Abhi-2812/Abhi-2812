@@ -135,18 +135,25 @@
 
 ## Activity
 
-### Combined Contribution Activity
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg">
-  <img alt="Combined GitHub Contribution Graph" src="./assets/contributions-light.svg" width="800">
-</picture>
-
-<sub>Combined contribution activity across my personal and professional GitHub accounts.</sub>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg">
+    <img alt="Combined GitHub Contributions" src="./assets/contributions-dark.svg" width="100%">
+  </picture>
+</p>
 
 <p align="center">
-  <a href="#no-op"><img src="./assets/activity-panel.svg" width="100%" alt="GitHub activity panel" /></a>
+  <a href="https://github.com/Abhi-2812">
+    <img src="https://img.shields.io/badge/Personal-GitHub-7952C9?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+  <a href="https://github.com/abhishekchaskar-ztudium">
+    <img src="https://img.shields.io/badge/Professional-GitHub-0891B2?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Combined contribution activity from my personal and professional GitHub accounts. Professional activity is an archived snapshot.</sub>
 </p>
 
 <p align="center">
@@ -164,6 +171,3 @@
 <p align="center">
   <a href="#no-op"><img src="./assets/footer.svg" width="100%" alt="Building with purpose. Shipping with speed." /></a>
 </p>
-
-
-
