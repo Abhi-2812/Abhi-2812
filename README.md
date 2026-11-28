@@ -135,6 +135,16 @@
 
 ## Activity
 
+### Combined Contribution Activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg">
+  <img alt="Combined GitHub Contribution Graph" src="./assets/contributions-light.svg" width="800">
+</picture>
+
+<sub>Combined contribution activity across my personal and professional GitHub accounts.</sub>
+
 <p align="center">
   <a href="#no-op"><img src="./assets/activity-panel.svg" width="100%" alt="GitHub activity panel" /></a>
 </p>
@@ -154,3 +164,6 @@
 <p align="center">
   <a href="#no-op"><img src="./assets/footer.svg" width="100%" alt="Building with purpose. Shipping with speed." /></a>
 </p>
+
+
+
