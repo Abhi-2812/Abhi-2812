@@ -1,0 +1,31 @@
+name: Update combined contributions
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: combined-contributions
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh personal calendar
+        env:
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+        run: python scripts/generate_graph.py --refresh
+      - name: Publish changed graph
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/personal.json assets/contributions-dark.svg assets/contributions-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update combined contribution graph'
+            git push
+          fi
