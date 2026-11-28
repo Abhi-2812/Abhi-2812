@@ -16,10 +16,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Refresh personal calendar
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch and build upstream renderer
+        run: |
+          git clone https://github.com/yoshi389111/github-profile-3d-contrib.git "$RUNNER_TEMP/renderer"
+          git -C "$RUNNER_TEMP/renderer" checkout --detach "$(cat scripts/renderer-ref.txt)"
+          cp scripts/render_combined.ts "$RUNNER_TEMP/renderer/src/render_combined.ts"
+          cd "$RUNNER_TEMP/renderer"
+          npm ci --ignore-scripts
+          npx --no-install ncc build src/render_combined.ts -o combined-dist
+      - name: Refresh and render
         env:
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
-        run: python scripts/generate_graph.py --refresh
+        run: python scripts/generate_graph.py --refresh --renderer "$RUNNER_TEMP/renderer/combined-dist/index.js"
       - name: Publish changed graph
         run: |
           git config user.name 'github-actions[bot]'
